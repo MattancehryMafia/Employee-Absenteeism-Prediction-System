@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Absenteeism Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #26354a;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #287a70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #205f57;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .success {
+            background: #e1f3e8;
+            color: #205f38;
+        }
+
+        .warning {
+            background: #fff0d9;
+            color: #8a5200;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Employee Absenteeism Prediction</h1>
+        <p>Enter employee details to predict absenteeism.</p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Employee ID</label>
+                    <input type="number" name="employee_id" required>
+                </div>
+
+                <div>
+                    <label>Age</label>
+                    <input type="number" name="age" min="1" required>
+                </div>
+
+                <div>
+                    <label>Department</label>
+                    <input type="text" name="department" required>
+                </div>
+
+                <div>
+                    <label>Job Role</label>
+                    <input type="text" name="job_role" required>
+                </div>
+
+                <div>
+                    <label>Years at Company</label>
+                    <input type="number" name="years_at_company" min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Monthly Income</label>
+                    <input type="number" name="monthly_income" min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Distance from Home</label>
+                    <input type="number" name="distance_from_home" min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Work Environment Satisfaction</label>
+                    <input type="number" name="work_env_satisfaction" min="1" max="5" required>
+                </div>
+
+                <div>
+                    <label>Health Condition</label>
+                    <input type="text" name="health_condition" required>
+                </div>
+
+                <div>
+                    <label>Previous Absence Count</label>
+                    <input type="number" name="previous_absence_count" min="0" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Absenteeism</button>
+
+        </form>
+
+        {% if prediction %}
+            <div class="result {{ status_class }}">
+                <h3>{{ prediction }}</h3>
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
