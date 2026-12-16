@@ -1,9 +1,13 @@
 from flask import Flask, render_template, request
-from predictor import predict_absenteeism
+
+from predictor import SCHEMA, predict_absenteeism
 
 app = Flask(__name__)
 
-# Maps each HTML form field name to the model's feature name.
+DEPARTMENTS = SCHEMA["departments"]
+HEALTH_CONDITIONS = SCHEMA["health_conditions"]
+
+# HTML form field name -> model feature name
 FORM_FIELDS = {
     "age": "Age",
     "department": "Department",
@@ -17,17 +21,26 @@ FORM_FIELDS = {
 }
 
 
+def render_form(**extra):
+    """Render the page with the dropdown data every view needs."""
+    return render_template(
+        "index.html",
+        departments=DEPARTMENTS,
+        health_conditions=HEALTH_CONDITIONS,
+        **extra,
+    )
+
+
 @app.route("/", methods=["GET"])
 def home():
-    return render_template("index.html")
+    return render_form()
 
 
 @app.route("/predict", methods=["POST"])
 def predict():
     employee_id = request.form.get("employee_id", "").strip()
 
-    # Raw form strings. predictor.validate() converts and checks them,
-    # so no int()/float() conversion is needed here.
+    # Raw strings from the form. predictor.validate() converts and checks them.
     model_input = {
         feature: request.form.get(field, "").strip()
         for field, feature in FORM_FIELDS.items()
@@ -37,25 +50,20 @@ def predict():
     try:
         result = predict_absenteeism(model_input)
     except ValueError as error:
-        return render_template(
-            "index.html",
-            error=str(error),
-            submitted_data=submitted,
-        ), 400
+        return render_form(error=str(error), submitted_data=submitted), 400
 
     is_yes = result["prediction"] == "Yes"
-    probability_pct = round(result["probability"] * 100, 1)
-
-    if is_yes:
-        prediction_text = f"Likely to be absent (probability {probability_pct}%)"
-    else:
-        prediction_text = f"Not likely to be absent (probability {probability_pct}%)"
-
-    return render_template(
-        "index.html",
-        prediction=prediction_text,
-        status_class="warning" if is_yes else "success",
+    return render_form(
         submitted_data=submitted,
+        result={
+            "answer": "Yes" if is_yes else "No",
+            "headline": (
+                "Likely to be absent" if is_yes else "Not likely to be absent"
+            ),
+            "probability_pct": round(result["probability"] * 100, 1),
+            "status_class": "warning" if is_yes else "success",
+            "employee_id": employee_id,
+        },
     )
 
 
