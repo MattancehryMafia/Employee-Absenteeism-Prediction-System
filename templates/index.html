@@ -223,9 +223,6 @@
 
         {% if result %}
             <div class="result {{ result.status_class }}" role="status">
-                {% if result.employee_id %}
-                    <p class="detail">Employee ID {{ result.employee_id }}</p>
-                {% endif %}
                 <p class="answer">{{ result.answer }}</p>
                 <p class="headline">{{ result.headline }}</p>
                 <p class="detail">Model probability of absence: {{ result.probability_pct }}%</p>
