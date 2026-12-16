@@ -27,7 +27,7 @@
             color: #26354a;
         }
 
-        p {
+        .intro {
             text-align: center;
             color: #666;
         }
@@ -79,18 +79,41 @@
             background: #205f57;
         }
 
-        .result {
+        .alert {
             margin-top: 20px;
             padding: 15px;
             border-radius: 6px;
             text-align: center;
         }
 
-        .alert {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 6px;
+        .danger {
+            background: #fde2e1;
+            color: #8a1c1c;
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 24px;
+            border-radius: 10px;
             text-align: center;
+        }
+
+        .result .answer {
+            font-size: 48px;
+            font-weight: bold;
+            line-height: 1;
+            margin: 0 0 8px;
+        }
+
+        .result .headline {
+            font-size: 18px;
+            margin: 0 0 6px;
+        }
+
+        .result .detail {
+            font-size: 14px;
+            margin: 0;
+            opacity: 0.85;
         }
 
         .success {
@@ -101,11 +124,6 @@
         .warning {
             background: #fff0d9;
             color: #8a5200;
-        }
-
-        .danger {
-            background: #fde2e1;
-            color: #8a1c1c;
         }
 
         @media (max-width: 600px) {
@@ -122,7 +140,7 @@
     <div class="container">
 
         <h1>Employee Absenteeism Prediction</h1>
-        <p>Enter employee details to predict absenteeism.</p>
+        <p class="intro">Enter employee details to predict absenteeism.</p>
 
         <form action="/predict" method="POST">
 
@@ -146,3 +164,113 @@
                     <select id="department" name="department" required>
                         <option value="">Select a department</option>
                         {% for dept in departments %}
+                            <option value="{{ dept }}" {% if sub.Department == dept %}selected{% endif %}>{{ dept }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="job_role">Job Role</label>
+                    <select id="job_role" name="job_role" required>
+                        <option value="">Select a department first</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="years_at_company">Years at Company</label>
+                    <input type="number" id="years_at_company" name="years_at_company" min="0" step="any"
+                           value="{{ sub.Years_at_Company or '' }}" required>
+                </div>
+
+                <div>
+                    <label for="monthly_income">Monthly Income</label>
+                    <input type="number" id="monthly_income" name="monthly_income" min="1" max="100000" step="any"
+                           value="{{ sub.Monthly_Income or '' }}" required>
+                </div>
+
+                <div>
+                    <label for="distance_from_home">Distance from Home</label>
+                    <input type="number" id="distance_from_home" name="distance_from_home" min="0" max="500" step="any"
+                           value="{{ sub.Distance_from_Home or '' }}" required>
+                </div>
+
+                <div>
+                    <label for="work_env_satisfaction">Work Environment Satisfaction</label>
+                    <input type="number" id="work_env_satisfaction" name="work_env_satisfaction" min="1" max="4" step="1"
+                           value="{{ sub.Work_Environment_Satisfaction or '' }}" required>
+                    <span class="hint">1 (lowest) to 4 (highest)</span>
+                </div>
+
+                <div>
+                    <label for="health_condition">Health Condition</label>
+                    <select id="health_condition" name="health_condition" required>
+                        <option value="">Select a condition</option>
+                        {% for level in health_conditions %}
+                            <option value="{{ level }}" {% if sub.Health_Condition == level %}selected{% endif %}>{{ level }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="previous_absence_count">Previous Absence Count</label>
+                    <input type="number" id="previous_absence_count" name="previous_absence_count" min="0" max="100" step="1"
+                           value="{{ sub.Previous_Absence_Count or '' }}" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Absenteeism</button>
+
+        </form>
+
+        {% if error %}
+            <div class="alert danger" role="alert">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result {{ result.status_class }}" role="status">
+                {% if result.employee_id %}
+                    <p class="detail">Employee ID {{ result.employee_id }}</p>
+                {% endif %}
+                <p class="answer">{{ result.answer }}</p>
+                <p class="headline">{{ result.headline }}</p>
+                <p class="detail">Model probability of absence: {{ result.probability_pct }}%</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <script>
+        // Job roles for each department, from input_schema.json (passed via app.py)
+        const DEPARTMENTS = {{ departments | tojson }};
+        const SELECTED_ROLE = {{ (sub.Job_Role or '') | tojson }};
+
+        const deptSelect = document.getElementById("department");
+        const roleSelect = document.getElementById("job_role");
+
+        function fillRoles(department, selectedRole) {
+            roleSelect.innerHTML = "";
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = department ? "Select a job role" : "Select a department first";
+            roleSelect.appendChild(placeholder);
+
+            (DEPARTMENTS[department] || []).forEach(function (role) {
+                const option = document.createElement("option");
+                option.value = role;
+                option.textContent = role;
+                if (role === selectedRole) option.selected = true;
+                roleSelect.appendChild(option);
+            });
+        }
+
+        deptSelect.addEventListener("change", function () {
+            fillRoles(this.value, "");
+        });
+
+        // Restore the role after a submit that returned an error
+        fillRoles(deptSelect.value, SELECTED_ROLE);
+    </script>
+</body>
+</html>
