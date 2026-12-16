@@ -1,0 +1,116 @@
+{
+  "feature_order": [
+    "Age",
+    "Department",
+    "Job_Role",
+    "Years_at_Company",
+    "Monthly_Income",
+    "Distance_from_Home",
+    "Work_Environment_Satisfaction",
+    "Health_Condition",
+    "Previous_Absence_Count"
+  ],
+  "departments": {
+    "Accounting": [
+      "Accounting Clerk",
+      "Director, Accounting"
+    ],
+    "Accounts Payable": [
+      "Accounts Payable Clerk",
+      "Director, Accounts Payable"
+    ],
+    "Accounts Receiveable": [
+      "Accounts Receiveable Clerk",
+      "Director, Accounts Receivable"
+    ],
+    "Audit": [
+      "Auditor",
+      "Director, Audit"
+    ],
+    "Bakery": [
+      "Baker",
+      "Bakery Manager"
+    ],
+    "Compensation": [
+      "Compensation Analyst",
+      "Director, Compensation"
+    ],
+    "Customer Service": [
+      "Cashier",
+      "Customer Service Manager"
+    ],
+    "Dairy": [
+      "Dairy Manager",
+      "Dairy Person"
+    ],
+    "Employee Records": [
+      "Benefits Admin",
+      "Director, Employee Records"
+    ],
+    "Executive": [
+      "CEO",
+      "CHief Information Officer",
+      "Exec Assistant, Finance",
+      "Exec Assistant, Human Resources",
+      "Exec Assistant, Legal Counsel",
+      "Exec Assistant, VP Stores",
+      "Legal Counsel",
+      "VP Finance",
+      "VP Human Resources",
+      "VP Stores"
+    ],
+    "HR Technology": [
+      "Director, HR Technology",
+      "HRIS Analyst"
+    ],
+    "Information Technology": [
+      "Systems Analyst"
+    ],
+    "Investment": [
+      "Director, Investments",
+      "Investment Analyst"
+    ],
+    "Labor Relations": [
+      "Director, Labor Relations",
+      "Labor Relations Analyst"
+    ],
+    "Legal": [
+      "Corporate Lawyer"
+    ],
+    "Meats": [
+      "Meat Cutter",
+      "Meats Manager"
+    ],
+    "Processed Foods": [
+      "Processed Foods Manager",
+      "Shelf Stocker"
+    ],
+    "Produce": [
+      "Produce Clerk",
+      "Produce Manager"
+    ],
+    "Recruitment": [
+      "Director, Recruitment",
+      "Recruiter"
+    ],
+    "Store Management": [
+      "Store Manager"
+    ],
+    "Training": [
+      "Director, Training",
+      "Trainer"
+    ]
+  },
+  "health_conditions": [
+    "Poor",
+    "Fair",
+    "Good"
+  ],
+  "labels": {
+    "0": "No",
+    "1": "Yes"
+  },
+  "threshold": 0.5,
+  "model": "Gradient Boosting",
+  "scikit_learn_version": "1.9.1"
+}

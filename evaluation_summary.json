@@ -1,0 +1,195 @@
+{
+  "final": "Gradient Boosting",
+  "standard_error": 0.0043670005040510095,
+  "tied": [
+    "Logistic Regression",
+    "Gradient Boosting"
+  ],
+  "dummy_f1": 0.49343698669171576,
+  "confusion": {
+    "Logistic Regression": [
+      [
+        708,
+        126
+      ],
+      [
+        128,
+        706
+      ]
+    ],
+    "Decision Tree": [
+      [
+        697,
+        137
+      ],
+      [
+        108,
+        726
+      ]
+    ],
+    "Random Forest": [
+      [
+        708,
+        126
+      ],
+      [
+        121,
+        713
+      ]
+    ],
+    "Gradient Boosting": [
+      [
+        698,
+        136
+      ],
+      [
+        114,
+        720
+      ]
+    ]
+  },
+  "importance": {
+    "Age": 0.2553430693374673,
+    "Health_Condition": 0.009655176692726624,
+    "Years_at_Company": 0.0023406162295137646,
+    "Monthly_Income": 0.001050011673955653,
+    "Work_Environment_Satisfaction": 0.0006588488781974266,
+    "Previous_Absence_Count": 0.00020394215331420162,
+    "Distance_from_Home": 0.00020263098690703196,
+    "Department": -2.5253960262183738e-05,
+    "Job_Role": -0.00044628667805670654
+  },
+  "thresholds": [
+    {
+      "threshold": 0.3,
+      "precision": 0.781226343679031,
+      "recall": 0.9286142771445711,
+      "f1": 0.8485679046183363
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.8161422708618331,
+      "recall": 0.8947210557888422,
+      "f1": 0.8536271283445415
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.8475935828877005,
+      "recall": 0.8557288542291541,
+      "f1": 0.8516417910447761
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.8758553274682307,
+      "recall": 0.8062387522495501,
+      "f1": 0.8396064344838357
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.9038391224862888,
+      "recall": 0.7414517096580684,
+      "f1": 0.81463173504696
+    }
+  ],
+  "audit": [
+    {
+      "group": "Age band",
+      "value": "18-29",
+      "n": 147,
+      "actual_yes_rate": 0.006802721088435374,
+      "predicted_yes_rate": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "group": "Age band",
+      "value": "30-39",
+      "n": 509,
+      "actual_yes_rate": 0.11984282907662082,
+      "predicted_yes_rate": 0.029469548133595286,
+      "recall": 0.09836065573770492,
+      "false_positive_rate": 0.020089285714285716
+    },
+    {
+      "group": "Age band",
+      "value": "40-49",
+      "n": 604,
+      "actual_yes_rate": 0.6490066225165563,
+      "predicted_yes_rate": 0.7466887417218543,
+      "recall": 0.8520408163265306,
+      "false_positive_rate": 0.5518867924528302
+    },
+    {
+      "group": "Age band",
+      "value": "50-59",
+      "n": 325,
+      "actual_yes_rate": 0.963076923076923,
+      "predicted_yes_rate": 0.9876923076923076,
+      "recall": 1.0,
+      "false_positive_rate": 0.6666666666666666
+    },
+    {
+      "group": "Age band",
+      "value": "60+",
+      "n": 67,
+      "actual_yes_rate": 1.0,
+      "predicted_yes_rate": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": NaN
+    },
+    {
+      "group": "Age band",
+      "value": "<18 (invalid)",
+      "n": 16,
+      "actual_yes_rate": 0.0,
+      "predicted_yes_rate": 0.125,
+      "recall": 0.0,
+      "false_positive_rate": 0.125
+    },
+    {
+      "group": "Gender",
+      "value": "F",
+      "n": 810,
+      "actual_yes_rate": 0.5320987654320988,
+      "predicted_yes_rate": 0.5,
+      "recall": 0.8236658932714617,
+      "false_positive_rate": 0.13192612137203166
+    },
+    {
+      "group": "Gender",
+      "value": "M",
+      "n": 858,
+      "actual_yes_rate": 0.4696969696969697,
+      "predicted_yes_rate": 0.5256410256410257,
+      "recall": 0.9057071960297767,
+      "false_positive_rate": 0.189010989010989
+    },
+    {
+      "group": "Health",
+      "value": "Fair",
+      "n": 538,
+      "actual_yes_rate": 0.5260223048327137,
+      "predicted_yes_rate": 0.6096654275092936,
+      "recall": 0.8763250883392226,
+      "false_positive_rate": 0.3137254901960784
+    },
+    {
+      "group": "Health",
+      "value": "Good",
+      "n": 653,
+      "actual_yes_rate": 0.21592649310872894,
+      "predicted_yes_rate": 0.14701378254211334,
+      "recall": 0.5319148936170213,
+      "false_positive_rate": 0.041015625
+    },
+    {
+      "group": "Health",
+      "value": "Poor",
+      "n": 477,
+      "actual_yes_rate": 0.859538784067086,
+      "predicted_yes_rate": 0.9056603773584906,
+      "recall": 0.9682926829268292,
+      "false_positive_rate": 0.5223880597014925
+    }
+  ]
+}
