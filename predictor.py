@@ -1,14 +1,52 @@
-"""Input validation and prediction helper for the Flask application."""
+"""Input validation and prediction for the Flask application.
+
+Loads the saved preprocessing pipeline and classifier from
+04_Save_Final_Model_Artifacts/artifacts, checks their SHA-256 hashes against
+model_metadata.json, and applies them to one validated employee record.
+"""
+import hashlib
 import json
 import math
+import warnings
 from pathlib import Path
 
 import joblib
 import pandas as pd
+import sklearn
 
 HERE = Path(__file__).resolve().parent
+ARTIFACTS = HERE / "04_Save_Final_Model_Artifacts" / "artifacts"
 SCHEMA = json.loads((HERE / "input_schema.json").read_text())
-MODEL = joblib.load(HERE / "04_Save_Final_Model_Artifacts" / "artifacts" / "absenteeism_pipeline.pkl")
+METADATA = json.loads((ARTIFACTS / "model_metadata.json").read_text())
+
+FEATURE_ORDER = SCHEMA["feature_order"]
+THRESHOLD = METADATA["decision_threshold"]
+
+
+def _sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _load_verified(name):
+    """Load an artifact only if its hash matches the one saved with the model."""
+    path = ARTIFACTS / name
+    if _sha256(path) != METADATA["sha256"][name]:
+        raise RuntimeError(
+            f"{name} does not match model_metadata.json. "
+            "Re-run 04_Save_Final_Model_Artifacts/save_model_artifacts.ipynb."
+        )
+    return joblib.load(path)  # only load files you trust
+
+
+saved_version = METADATA["library_versions"]["scikit-learn"]
+if saved_version != sklearn.__version__:
+    warnings.warn(
+        f"Model saved with scikit-learn {saved_version} but {sklearn.__version__} is installed."
+    )
+
+PREPROCESSOR = _load_verified("preprocessing_pipeline.pkl")   # fitted on training rows only
+CLASSIFIER = _load_verified("final_model.pkl")                 # Gradient Boosting, expects encoded input
+
 
 def _number(data, name, low, high, whole=False):
     try:
@@ -47,8 +85,13 @@ def validate(data):
 
 
 def predict_absenteeism(data):
-    """data: dict keyed by feature name. Returns {'prediction': 'Yes'|'No', 'probability': float}."""
-    frame = pd.DataFrame([validate(data)], columns=SCHEMA["feature_order"])
-    probability = float(MODEL.predict_proba(frame)[0, 1])
-    label = "Yes" if MODEL.predict(frame)[0] == 1 else "No"
-    return {"prediction": label, "probability": round(probability, 4)}
+    """Validate one record, apply the saved preprocessing, then the saved classifier.
+
+    Returns {'prediction': 'Yes' | 'No', 'probability': float}.
+    """
+    frame = pd.DataFrame([validate(data)], columns=FEATURE_ORDER)
+    encoded = PREPROCESSOR.transform(frame)
+    probability = float(CLASSIFIER.predict_proba(encoded)[0, 1])
+    # ">" matches the classifier's own predict(), which picks the higher class.
+    prediction = "Yes" if probability > THRESHOLD else "No"
+    return {"prediction": prediction, "probability": round(probability, 4)}
