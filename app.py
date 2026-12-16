@@ -60,7 +60,7 @@ def predict():
             ),
             "probability_pct": round(result["probability"] * 100, 1),
             "status_class": "warning" if is_yes else "success",
-            "employee_id": employee_id,
+            
         },
     )
 
