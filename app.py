@@ -38,14 +38,12 @@ def home():
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    employee_id = request.form.get("employee_id", "").strip()
-
     # Raw strings from the form. predictor.validate() converts and checks them.
     model_input = {
         feature: request.form.get(field, "").strip()
         for field, feature in FORM_FIELDS.items()
     }
-    submitted = {"Employee_ID": employee_id, **model_input}
+   submitted = dict(model_input)
 
     try:
         result = predict_absenteeism(model_input)
