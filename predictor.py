@@ -8,8 +8,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 SCHEMA = json.loads((HERE / "input_schema.json").read_text())
-MODEL = joblib.load(HERE / "best_model.pkl")   # load only files you trust
-
+MODEL = joblib.load(HERE / "04_Save_Final_Model_Artifacts" / "artifacts" / "absenteeism_pipeline.pkl")
 
 def _number(data, name, low, high, whole=False):
     try:
