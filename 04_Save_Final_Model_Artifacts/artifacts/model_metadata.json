@@ -1,0 +1,67 @@
+{
+  "model_name": "Gradient Boosting",
+  "model_class": "GradientBoostingClassifier",
+  "hyperparameters": {
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 50,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "target": {
+    "column": "Absenteeism",
+    "labels": {
+      "0": "No",
+      "1": "Yes"
+    },
+    "positive_class": "Yes"
+  },
+  "decision_threshold": 0.5,
+  "training": {
+    "rows": 6668,
+    "test_rows": 1668,
+    "split": "stratified 80/20",
+    "random_state": 42
+  },
+  "metrics": {
+    "cv_f1": 0.8516952982060415,
+    "cv_recall": 0.8557306932119527,
+    "test_accuracy": 0.8501199040767387,
+    "test_precision": 0.8411214953271028,
+    "test_recall": 0.8633093525179856,
+    "test_f1": 0.8520710059171598,
+    "test_roc_auc": 0.938940214734687
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "created": "2026-12-16T18:02:00",
+  "known_limitations": [
+    "Predictions depend mainly on Age (see SCRUM-20 report)",
+    "Valid inputs: Age 18-80, Work_Environment_Satisfaction 1-4"
+  ],
+  "sha256": {
+    "absenteeism_pipeline.pkl": "cbccce927eff6ac1dfa0284861f78062da8791014b1062f10a2a0ece282dd914",
+    "preprocessing_pipeline.pkl": "7363eb4d363a54151215564d0fa68044549c66cb4b2fab756c84a1255df243da",
+    "final_model.pkl": "7d21cf2152dd278db9b932ca4cc49ffe5b1093c07d5e6f847cb73f1da3d62265"
+  }
+}
