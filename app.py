@@ -1,45 +1,63 @@
-import os 
 from flask import Flask, render_template, request
-import joblib
-# model = joblib.load('model.pkl') to add the mdoel later
+from predictor import predict_absenteeism
+
 app = Flask(__name__)
 
-@app.route("/", methods=['GET'])
+# Maps each HTML form field name to the model's feature name.
+FORM_FIELDS = {
+    "age": "Age",
+    "department": "Department",
+    "job_role": "Job_Role",
+    "years_at_company": "Years_at_Company",
+    "monthly_income": "Monthly_Income",
+    "distance_from_home": "Distance_from_Home",
+    "work_env_satisfaction": "Work_Environment_Satisfaction",
+    "health_condition": "Health_Condition",
+    "previous_absence_count": "Previous_Absence_Count",
+}
+
+
+@app.route("/", methods=["GET"])
 def home():
     return render_template("index.html")
 
+
 @app.route("/predict", methods=["POST"])
 def predict():
-    employee_data = {
-        "Employee_ID": request.form.get("employee_id"),
-        "Age": int(request.form.get("age")),
-        "Department": request.form.get("department"),
-        "Job_Role": request.form.get("job_role"),
-        "Years_at_Company": float(request.form.get("years_at_company")),
-        "Monthly_Income": float(request.form.get("monthly_income")),
-        "Distance_from_Home": float(request.form.get("distance_from_home")),
-        "Work_Environment_Satisfaction": int(request.form.get("work_env_satisfaction")),
-        "Health_Condition": request.form.get("health_condition"),
-        "Previous_Absence_Count": int(request.form.get("previous_absence_count")),
+    employee_id = request.form.get("employee_id", "").strip()
+
+    # Raw form strings. predictor.validate() converts and checks them,
+    # so no int()/float() conversion is needed here.
+    model_input = {
+        feature: request.form.get(field, "").strip()
+        for field, feature in FORM_FIELDS.items()
     }
+    submitted = {"Employee_ID": employee_id, **model_input}
 
+    try:
+        result = predict_absenteeism(model_input)
+    except ValueError as error:
+        return render_template(
+            "index.html",
+            error=str(error),
+            submitted_data=submitted,
+        ), 400
 
-    # --- PLACEHOLDER PREDICTION LOGIC (Replace with model.predict later) ---
-    # Simple rule-of-thumb placeholder so you can test the UI flow immediately
-    if employee_data["Previous_Absence_Count"] >= 4 or employee_data["Work_Environment_Satisfaction"] <= 2:
-        prediction_text = "Likely to be Absent (Yes) — [Placeholder Result]"
-        status_class = "warning"
+    is_yes = result["prediction"] == "Yes"
+    probability_pct = round(result["probability"] * 100, 1)
+
+    if is_yes:
+        prediction_text = f"Likely to be absent (probability {probability_pct}%)"
     else:
-        prediction_text = "Not Likely to be Absent (No) — [Placeholder Result]"
-        status_class = "success"
-    # -----------------------------------------------------------------------
+        prediction_text = f"Not likely to be absent (probability {probability_pct}%)"
 
     return render_template(
         "index.html",
         prediction=prediction_text,
-        status_class=status_class,
-        submitted_data=employee_data
+        status_class="warning" if is_yes else "success",
+        submitted_data=submitted,
     )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
